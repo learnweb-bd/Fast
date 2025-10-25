@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary": "#7f13ec", "background-light": "#f7f6f8", "background-dark": "#191022", "accent-yellow": "#ffc700", "accent-blue": "#3b82f6" }, fontFamily: { "display": ["Plus Jakarta Sans", "sans-serif"] } } } }
+    </script>
+    <style>
+        body { min-height: max(884px, 100dvh); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1; }
+        .loading-placeholder { display: inline-block; height: 1.5rem; width: 120px; background-color: #e0e0e0; border-radius: 4px; animation: pulse 1.5s infinite ease-in-out; }
+        .dark .loading-placeholder { background-color: #372c42; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display" x-data="{ isModalOpen: false }">
+    <div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden pb-24">
+        <div class="flex items-center p-4 pb-2 justify-between"><div class="flex size-12 shrink-0 items-center"><span class="material-symbols-outlined text-white text-3xl">chat</span></div></div>
+        <div class="flex p-4"><div class="flex w-full flex-col gap-4"><div class="flex items-center gap-4"><div id="user-profile-picture" class="bg-center bg-no-repeat aspect-square bg-cover rounded-full min-h-24 w-24 border-2 border-primary" style='background-image: url("https://www.gravatar.com/avatar/?d=mp");'></div><div><p id="user-name" class="text-gray-900 dark:text-white text-2xl font-bold"><span class="loading-placeholder"></span></p><p class="text-gray-500 dark:text-gray-400 text-sm">Welcome to your Dashboard</p></div></div></div></div>
+        <div class="px-4 py-2"><h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Your Referrals</h2></div>
+        <div class="flex flex-wrap gap-4 p-4 pt-0"><div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1f1a29]"><p class="text-accent-blue text-base font-medium">Today's Referrals</p><div class="flex items-center gap-2"><span class="material-symbols-outlined text-accent-yellow">group_add</span><p id="todays-referrals" class="text-gray-900 dark:text-white text-3xl font-bold">0</p></div></div><div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1f1a29]"><p class="text-accent-blue text-base font-medium">Total Referrals</p><div class="flex items-center gap-2"><span class="material-symbols-outlined text-accent-yellow">groups</span><p id="total-referrals" class="text-gray-900 dark:text-white text-3xl font-bold">0</p></div></div></div>
+        <div class="px-4 py-2"><h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Your Earnings</h2></div>
+        <div class="flex flex-wrap gap-4 p-4 pt-0"><div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1f1a29]"><p class="text-accent-blue text-base font-medium">Today's Earnings</p><div class="flex items-center gap-2"><span class="material-symbols-outlined text-accent-yellow">paid</span><p id="todays-earnings" class="text-gray-900 dark:text-white text-3xl font-bold">৳0</p></div></div><div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-6 bg-white dark:bg-[#1f1a29]"><p class="text-accent-blue text-base font-medium">Total Earnings</p><div class="flex items-center gap-2"><span class="material-symbols-outlined text-accent-yellow">account_balance_wallet</span><p id="total-earnings" class="text-gray-900 dark:text-white text-3xl font-bold">৳0</p></div></div></div>
+        <div class="fixed bottom-24 right-6"><button @click="isModalOpen = true" class="flex items-center justify-center rounded-full h-16 w-16 bg-primary text-white shadow-lg transform hover:scale-110"><span class="material-symbols-outlined text-3xl">person_add</span></button></div>
+        <div x-show="isModalOpen" @click.away="isModalOpen = false" class="fixed inset-0 z-50 flex items-end justify-center bg-black/50" x-transition style="display: none;"><div x-show="isModalOpen" class="w-full max-w-lg p-6 m-4 bg-background-light dark:bg-background-dark rounded-xl shadow-xl" x-transition><div class="flex justify-between items-center pb-3"><p class="text-2xl font-bold text-gray-900 dark:text-white">Invite & Earn</p><button @click="isModalOpen = false" class="text-gray-500 hover:text-gray-200"><span class="material-symbols-outlined">close</span></button></div><div class="mt-2"><p class="text-sm text-gray-600 dark:text-gray-300">Refer your friends and earn when they join.</p></div><div class="mt-6"><label class="text-sm font-medium text-gray-900 dark:text-gray-200">Your Referral Link</label><div class="mt-1 flex rounded-lg shadow-sm"><input id="referral-link-input" type="text" readonly value="Loading link..." class="block w-full flex-1 rounded-none rounded-l-lg bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-600 p-3"><button @click="copyToClipboard(document.getElementById('referral-link-input').value)" class="inline-flex items-center px-4 py-2 bg-accent-yellow hover:bg-yellow-500 text-white rounded-r-lg"><span class="material-symbols-outlined mr-2">content_copy</span> Copy</button></div></div><p class="text-sm text-green-500 mt-2" x-data="{ show: false }" x-init="window.addEventListener('copied', () => { show = true; setTimeout(() => show = false, 2000) })" x-show="show" style="display: none;">Link copied!</p></div></div>
+        <nav class="fixed bottom-0 left-0 right-0 h-20 bg-white dark:bg-[#1f1a29] shadow-[0_-1px_4px_rgba(0,0,0,0.1)] dark:shadow-[0_-1px_4px_rgba(255,255,255,0.1)] flex justify-around items-center px-2 z-40">
+            <a href="./index.html" class="flex flex-col items-center justify-center text-primary dark:text-accent-yellow w-1/5"><span class="material-symbols-outlined filled">dashboard</span><span class="text-xs font-medium mt-1">Dashboard</span></a>
+            <a href="./earn.html" class="flex flex-col items-center justify-center text-gray-500 hover:text-primary dark:hover:text-accent-yellow w-1/5"><span class="material-symbols-outlined">paid</span><span class="text-xs mt-1">Earn</span></a>
+            <a href="./offers.html" class="flex flex-col items-center justify-center text-gray-500 hover:text-primary dark:hover:text-accent-yellow w-1/5"><span class="material-symbols-outlined">local_offer</span><span class="text-xs mt-1">Offers</span></a>
+            <a href="./wallet.html" class="flex flex-col items-center justify-center text-gray-500 hover:text-primary dark:hover:text-accent-yellow w-1/5"><span class="material-symbols-outlined">account_balance_wallet</span><span class="text-xs mt-1">Wallet</span></a>
+            <a href="./profile.html" class="flex flex-col items-center justify-center text-gray-500 hover:text-primary dark:hover:text-accent-yellow w-1/5"><span class="material-symbols-outlined">person</span><span class="text-xs mt-1">Profile</span></a>
+        </nav>
+    </div>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script><script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script><script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script>
+        const firebaseConfig = { apiKey: "AIzaSyBQx8Cwg-yJN0dHLSPiNi9wkTcAi5-twYg", authDomain: "buy-sell-ceb1b.firebaseapp.com", databaseURL: "https://buy-sell-ceb1b-default-rtdb.firebaseio.com", projectId: "buy-sell-ceb1b", storageBucket: "buy-sell-ceb1b.appspot.com", messagingSenderId: "584552517627", appId: "1:584552517627:web:5310b5d00a45eaf6fc455e", measurementId: "G-S9TG70JE5K" };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        let currentUser = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : { id: 12345678, first_name: "Test User", username: "testuser" };
+        
+        async function initUserInFirestore() {
+            if (!currentUser || !currentUser.id) return;
+            const userRef = db.collection("users").doc(String(currentUser.id));
+            const doc = await userRef.get();
+            if (!doc.exists) {
+                await userRef.set({ telegram_id: currentUser.id, first_name: currentUser.first_name || "User", username: currentUser.username || "unknown", wallet_balance: 0, total_referrals: 0, join_date: new Date() });
+            }
+        }
+
+        function displayUserData() {
+            if (!currentUser || !currentUser.id) return;
+            const userRef = db.collection("users").doc(String(currentUser.id));
+            userRef.onSnapshot((doc) => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    document.getElementById('user-name').innerText = userData.first_name || "User";
+                    document.getElementById('total-earnings').innerText = `৳${userData.wallet_balance || 0}`;
+                    document.getElementById('total-referrals').innerText = userData.total_referrals || 0;
+                    document.getElementById('referral-link-input').value = `https://t.me/your_app_bot?start=${currentUser.id}`;
+                    document.getElementById('todays-referrals').innerText = '0';
+                    document.getElementById('todays-earnings').innerText = '৳0';
+                }
+            });
+        }
+        
+        function copyToClipboard(text) {
+            if (!text || text === 'Loading link...') return;
+            navigator.clipboard.writeText(text).then(() => { window.dispatchEvent(new CustomEvent('copied')) }).catch(err => console.error('Failed to copy text: ', err));
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initUserInFirestore();
+            displayUserData();
+        });
+    </script>
+</body>
+</html>
